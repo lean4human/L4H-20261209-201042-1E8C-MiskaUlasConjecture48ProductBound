@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-201042-1E8C-MiskaUlasConjecture48ProductBound",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $n\\ge4$ be an integer and let $X_n=(x_1,\\ldots,x_n)$ be a nondecreasing tuple of positive integers. Suppose $m\\in\\mathbb{N}$ satisfies $m=\\sigma_3(X_n)=\\sigma_n(X_n)$. The first inequality of Conjecture 4.8 asserts that every such common value satisfies\n\n$$\nm\\le \\frac{1}{12}\\left(\n\\begin{aligned}\n&3021n^6-77575n^5+920361n^4-6235705n^3\\\\\n&\\quad {}+24764202n^2-53664304n+48986640\n\\end{aligned}\\right).\n$$",
+          "title": "Miska–Ulas Conjecture 4.8 on the product bound for positive integer solutions",
+          "value": "The inequality asks whether a specific degree-six polynomial bounds the product of every positive integer solution of $\\sigma_3(X_n)=\\sigma_n(X_n)$ in terms of the tuple length."
+        },
+        "zh": {
+          "statement": "设 $n\\ge4$ 为整数，$X_n=(x_1,\\ldots,x_n)$ 为非降排列的正整数元组。设 $m\\in\\mathbb{N}$ 满足 $m=\\sigma_3(X_n)=\\sigma_n(X_n)$。猜想 4.8 的第一条不等式断言，每个这样的共同值都满足\n\n$$\nm\\le \\frac{1}{12}\\left(\n\\begin{aligned}\n&3021n^6-77575n^5+920361n^4-6235705n^3\\\\\n&\\quad {}+24764202n^2-53664304n+48986640\n\\end{aligned}\\right).\n$$",
+          "title": "Miska–Ulas 猜想 4.8 的正整数解乘积上界",
+          "value": "这条不等式问，给定元组长度时，指定的六次多项式能否控制 $\\sigma_3(X_n)=\\sigma_n(X_n)$ 的每个正整数解的乘积。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Piotr Miska",
+          "Maciej Ulas"
+        ],
+        "locator": "arXiv:2203.03942v1, §4, p. 16, Conjecture 4.8, the first displayed inequality bounding the common value m. Definitions in §1, pp. 1–2.",
+        "path": "README.md",
+        "prior_credit": "Miska and Ulas proposed the two inequalities in 2022. At the cited revision, TrureTuring refutes the conjunction using a violation of the first inequality at $n=11$ and proves the second inequality in a separate declaration.",
+        "revision": "40eaea3ab4051b6646d303cbaa2a86c862792152",
+        "sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c"
+      },
+      "state": "preparing",
+      "target_digest": "fe847224bf734050dbb4943c51a8cf293d9ed5f76137d2191591b741941aa37c"
+    }
+  }
 }
