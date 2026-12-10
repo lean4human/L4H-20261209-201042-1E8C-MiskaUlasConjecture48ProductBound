@@ -24,6 +24,30 @@
           "value": "这条不等式问，给定元组长度时，指定的六次多项式能否控制 $\\sigma_3(X_n)=\\sigma_n(X_n)$ 的每个正整数解的乘积。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint n = 4 and repeated coordinates are admissible. Zero coordinates are excluded and the positive top-degree product implies m > 0.",
+        "correspondence": {
+          "conclusion": "The common value m is at most the exact scaled degree-six polynomial from the first printed inequality.",
+          "correspondence": "Fin n represents the tuple positions, Monotone X represents nondecreasing order, Mathlib esymm evaluates the two sums, and rational casts preserve the printed inequality exactly.",
+          "definitions": "The order is a natural number, the tuple consists of positive natural coordinates in nondecreasing order, and the elementary symmetric sum ranges over increasing indices.",
+          "hypotheses": "For every order at least four and every admissible tuple, m is a nonnegative integer that equals both the degree-three and top-degree elementary symmetric sums.",
+          "reviewer": "site-review-LvVinIvzMI5h5JLIOvRkwuI8DeOtXur5QsV9xNWArig",
+          "scope": "The full first inequality is frozen as an independent proposition. The second inequality bounds the last coordinate under the same premises and is separately registered.",
+          "source_statement": "The product inequality in arXiv:2203.03942v1, §4, p. 16, Conjecture 4.8, with the definitions and solution convention in §1, pp. 1–2."
+        },
+        "dependencies": "The target imports Mathlib for the finite index order, elementary symmetric polynomials, evaluation, and rational arithmetic. The proof wrapper imports two declarations at the same pinned TrureTuring commit.",
+        "domains": "Natural numbers index n and the common value m, with n at least four. All coordinates are positive natural numbers, and the inequality is evaluated in ℚ.",
+        "evidence": {
+          "audit_sha256": "1e1772d4a0576376df2d05a8603f48bff47fd0426a658805ab2dfd8a694cfc5e",
+          "owner_pull_request": 1,
+          "proposal_sha256": "8ed57f26951728f152262be0356cb9233ac705403aff4a3b6d523f6b1bc9ffe2"
+        },
+        "nonvacuity": "The archived n = 11 witness satisfies the whole hypothesis and has common value 40766040, above the printed bound 40732020.",
+        "preparer": "site-publication-40eaea3ab4051b6646d303cbaa2a86c862792152",
+        "reviewer": "site-review-LvVinIvzMI5h5JLIOvRkwuI8DeOtXur5QsV9xNWArig",
+        "source_sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c",
+        "target_digest": "fe847224bf734050dbb4943c51a8cf293d9ed5f76137d2191591b741941aa37c"
+      },
       "source": {
         "authors": [
           "Piotr Miska",
@@ -35,7 +59,7 @@
         "revision": "40eaea3ab4051b6646d303cbaa2a86c862792152",
         "sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "fe847224bf734050dbb4943c51a8cf293d9ed5f76137d2191591b741941aa37c"
     }
   }

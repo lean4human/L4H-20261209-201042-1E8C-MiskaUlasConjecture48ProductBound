@@ -1,0 +1,73 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The order n = 4 is included. Consecutive inequalities imply monotonicity on the finite chain, and equal adjacent entries are permitted.",
+      "clause": "ordered-positive-tuple",
+      "conclusion": "Every tuple satisfying these domain conditions and the common-value equations is subject to the same product bound.",
+      "definitions": "The paper indexes the tuple by 1 through n. Position j corresponds to the Fin n index with value j − 1.",
+      "dependencies": "Fin n supplies the length and its linear order. Monotone X expresses the order convention without any extra assumption.",
+      "hypotheses": "The premise 4 ≤ n, coordinatewise 0 < X i, and Monotone X express the lower order cutoff, positivity, and nondecreasing order.",
+      "nonvacuity": "The recorded tuple at n = 11 has seven initial entries equal to one and then 2, 10, 126, and 16177. It satisfies positivity and order.",
+      "quantifiers": "The universal order n is chosen first, followed by every length-n tuple X and the common value when the later equations hold.",
+      "scope_and_credit": "Miska and Ulas use positive solutions and nondecreasing order in their introduction. The same tuple convention carries into the analogous equation in Conjecture 4.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero belongs to the type of m but cannot satisfy the top-degree equality because all coordinates are positive and n is at least four.",
+      "clause": "natural-common-value",
+      "conclusion": "Whenever the hypotheses hold, the quantity to be bounded is the common value m, which is also the product of the tuple.",
+      "definitions": "The paper defines ℕ as the nonnegative integers. The two evaluation expressions represent the degree-three and top-degree elementary symmetric sums.",
+      "dependencies": "Both premises use Mathlib evaluation of elementary symmetric polynomials at the same tuple over ℕ.",
+      "hypotheses": "Lean places m on the left of both equalities. By symmetry and transitivity of equality, these are equivalent to the manuscript’s chained equality.",
+      "nonvacuity": "The pinned refutation uses the admissible n = 11 tuple and the common value m = 40766040, so the two equalities can hold together.",
+      "quantifiers": "For each admissible n and X, the target quantifies every m in ℕ and uses both equalities as premises, as in the supposition in Conjecture 4.8.",
+      "scope_and_credit": "The chained equality is printed at the start of Miska and Ulas’s Conjecture 4.8. It is shared by both printed inequalities.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 4 the degree-three sum uses four different subsets of positions. The term selection still permits equal coordinate values.",
+      "clause": "elementary-symmetric-sum",
+      "conclusion": "The finite sum identifies the two quantities in the common-value equation, including the triple sum at j = 3.",
+      "definitions": "MvPolynomial.esymm is the sum over subsets of the index set of size j of the associated coordinate monomials. Evaluating sends those monomials to products of entries.",
+      "dependencies": "Mathlib MvPolynomial.esymm supplies the subset formula and MvPolynomial.eval substitutes the actual natural coordinates.",
+      "hypotheses": "Each paper summand uses strictly increasing indices between 1 and n. Fin n and a size-j subset express distinct positions even when their values coincide.",
+      "nonvacuity": "For every permitted n, at least one three-element index subset exists. The recorded solution at n = 11 gives an instance where the computed sums coincide.",
+      "quantifiers": "The definition is stated for each 1 ≤ j ≤ n, and the Lean premises instantiate it at j = 3 and j = n for each tuple X.",
+      "scope_and_credit": "The definition is the elementary symmetric polynomial from §1, p. 1. The subscript 3 comes from the equation in Conjecture 4.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At the minimal order n = 4, the unique top-degree summand is the four-coordinate product, including repeated coordinate values if present.",
+      "clause": "top-degree-product",
+      "conclusion": "The identification of m with the product justifies the wording “product bound” for the first inequality in the frozen title and statement.",
+      "definitions": "The only n-element subset of the n index positions is the entire index set. Consequently, the top-degree symmetric sum is the product of all coordinates.",
+      "dependencies": "Mathlib evaluates the sole top-degree monomial in ℕ. The later cast of m to ℚ preserves its exact product value.",
+      "hypotheses": "The top-degree equality uses the same m as the degree-three equality. Positivity of every coordinate ensures a positive product.",
+      "nonvacuity": "The fixed upstream counterexample has a positive product equal to its degree-three sum, and uses that product as the value of m.",
+      "quantifiers": "For each admissible n and length-n tuple, the assumed common value equals the top-degree symmetric sum at that tuple.",
+      "scope_and_credit": "The frozen manuscript spells out a consequence of the authors’ §1 formula and adopts their definition of ℕ. No additional product assumption is imposed.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The lower endpoint n = 4 is included. Using rational arithmetic preserves the factor 1/12 and ordinary signed subtraction without truncation.",
+      "clause": "first-inequality",
+      "conclusion": "Lean preserves m ≤ Q(n), including equality, with the comparison and all polynomial arithmetic evaluated over the rationals.",
+      "definitions": "The right-hand side is the degree-six polynomial printed on p. 16. Its ordered coefficients are 3021, −77575, 920361, −6235705, 24764202, −53664304, and 48986640, scaled by 1/12.",
+      "dependencies": "The casts of n and m into ℚ and Mathlib’s rational arithmetic implement the printed bound exactly, including its constant term.",
+      "hypotheses": "The conclusion takes the common value from the two degree-three and top-degree equalities under the domain and ordering premises.",
+      "nonvacuity": "The admissible n = 11 instance in the pinned TrureTuring result violates this inequality. The frozen positive proposition is the exact one that the wrapper negates.",
+      "quantifiers": "The first inequality is asserted for every n ≥ 4 and every ordered positive solution, with m any natural number satisfying both equations.",
+      "scope_and_credit": "Piotr Miska and Maciej Ulas proposed the inequality in arXiv:2203.03942v1 in 2022. The separate quartic conclusion about the last coordinate is the second subquestion. TrureTuring supplied the later refutation.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "8ed57f26951728f152262be0356cb9233ac705403aff4a3b6d523f6b1bc9ffe2",
+  "repository": "lean4human/L4H-20261209-201042-1E8C-MiskaUlasConjecture48ProductBound",
+  "reviewer_operation": "site-review-LvVinIvzMI5h5JLIOvRkwuI8DeOtXur5QsV9xNWArig",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen manuscript and Target.lean capture the complete first inequality of Conjecture 4.8 in arXiv:2203.03942v1. The domain and ordering convention come from §1, the chained equality and every coefficient come from p. 16, and the rational comparison preserves the printed upper-bound direction. The last-coordinate quartic is the distinct second subquestion with its own topic record.",
+  "source_digest": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c",
+  "target_id": "proposition"
+}

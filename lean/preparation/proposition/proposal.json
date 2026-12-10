@@ -1,0 +1,100 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $n\\ge4$ be an integer and let $X_n=(x_1,\\ldots,x_n)$ be a nondecreasing tuple of positive integers.",
+      "id": "ordered-positive-tuple",
+      "lean_fragment": "∀ n : ℕ, 4 ≤ n → ∀ X : Fin n → ℕ, (∀ i, 0 < X i) → Monotone X →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Suppose $m\\in\\mathbb{N}$ satisfies $m=\\sigma_3(X_n)=\\sigma_n(X_n)$.",
+      "id": "natural-common-value",
+      "lean_fragment": "∀ m : ℕ,\n      m = MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ 3) →\n      m = MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For $1\\le j\\le n$, the elementary symmetric sum is\n\n$$\n\\sigma_j(X_n)=\\sum_{1\\le i_1<\\cdots<i_j\\le n}x_{i_1}\\cdots x_{i_j}.\n$$",
+      "id": "elementary-symmetric-sum",
+      "lean_fragment": "MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "In particular, $\\sigma_n(X_n)=\\prod_{i=1}^n x_i$. Here $\\mathbb{N}$ consists of the nonnegative integers.",
+      "id": "top-degree-product",
+      "lean_fragment": "m = MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ n) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$$\nm\\le \\frac{1}{12}\\left(\n\\begin{aligned}\n&3021n^6-77575n^5+920361n^4-6235705n^3\\\\\n&\\quad {}+24764202n^2-53664304n+48986640\n\\end{aligned}\\right).\n$$",
+      "id": "first-inequality",
+      "lean_fragment": "(m : ℚ) ≤ 1 / 12 *\n        (3021 * (n : ℚ) ^ 6 - 77575 * (n : ℚ) ^ 5 + 920361 * (n : ℚ) ^ 4\n          - 6235705 * (n : ℚ) ^ 3 + 24764202 * (n : ℚ) ^ 2\n          - 53664304 * (n : ℚ) + 48986640)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-40eaea3ab4051b6646d303cbaa2a86c862792152",
+  "reading": {
+    "en": {
+      "contribution": "The frozen target states the product inequality on the entire domain in the paper. The prepared Lean disproof uses the pinned refutation of the conjunction together with the independently proved coordinate bound.",
+      "credit": "Piotr Miska and Maciej Ulas proposed the inequality in Conjecture 4.8 of arXiv:2203.03942v1 (2022). TrureTuring supplied the later counterexample at length eleven and separately proved the largest-coordinate inequality.",
+      "motivation": "The equation identifies the sum of triple products with the product of the entire tuple. The first part of Conjecture 4.8 asks whether a specific polynomial in the tuple length bounds that common value for every positive integer solution.",
+      "statement": "Let $n\\ge4$ be an integer and let $X_n=(x_1,\\ldots,x_n)$ be a nondecreasing tuple of positive integers. Suppose $m\\in\\mathbb{N}$ satisfies $m=\\sigma_3(X_n)=\\sigma_n(X_n)$. The first inequality of Conjecture 4.8 asserts that every such common value satisfies\n\n$$\nm\\le \\frac{1}{12}\\left(\n\\begin{aligned}\n&3021n^6-77575n^5+920361n^4-6235705n^3\\\\\n&\\quad {}+24764202n^2-53664304n+48986640\n\\end{aligned}\\right).\n$$",
+      "title": "Miska–Ulas Conjecture 4.8 on the product bound for positive integer solutions"
+    },
+    "zh": {
+      "contribution": "冻结命题保留原文第一条不等式的完整定义域。已准备的 Lean 否证引用固定提交中的合取否证和最大坐标定理，得到冻结命题的否定。",
+      "credit": "Piotr Miska 和 Maciej Ulas 于 2022 年在 arXiv:2203.03942v1 的猜想 4.8 提出该不等式。TrureTuring 后来给出了长度为十一的反例，并独立证明了第二条最大坐标不等式。",
+      "motivation": "方程要求所有三坐标乘积的和等于全体坐标的乘积。猜想 4.8 的第一条不等式询问，给定元组长度时，指定的六次多项式能否给每个正整数解的共同值提供上界。",
+      "statement": "设 $n\\ge4$ 为整数，$X_n=(x_1,\\ldots,x_n)$ 为非降排列的正整数元组。设 $m\\in\\mathbb{N}$ 满足 $m=\\sigma_3(X_n)=\\sigma_n(X_n)$。猜想 4.8 的第一条不等式断言，每个这样的共同值都满足\n\n$$\nm\\le \\frac{1}{12}\\left(\n\\begin{aligned}\n&3021n^6-77575n^5+920361n^4-6235705n^3\\\\\n&\\quad {}+24764202n^2-53664304n+48986640\n\\end{aligned}\\right).\n$$",
+      "title": "Miska–Ulas 猜想 4.8 的正整数解乘积上界"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-201042-1E8C-MiskaUlasConjecture48ProductBound",
+  "review_scope": {
+    "boundary_cases": "The endpoint n = 4 and repeated coordinates are admissible. Zero coordinates are excluded and the positive top-degree product implies m > 0.",
+    "correspondence": {
+      "conclusion": "The common value m is at most the exact scaled degree-six polynomial from the first printed inequality.",
+      "correspondence": "Fin n represents the tuple positions, Monotone X represents nondecreasing order, Mathlib esymm evaluates the two sums, and rational casts preserve the printed inequality exactly.",
+      "definitions": "The order is a natural number, the tuple consists of positive natural coordinates in nondecreasing order, and the elementary symmetric sum ranges over increasing indices.",
+      "hypotheses": "For every order at least four and every admissible tuple, m is a nonnegative integer that equals both the degree-three and top-degree elementary symmetric sums.",
+      "reviewer": "site-review-LvVinIvzMI5h5JLIOvRkwuI8DeOtXur5QsV9xNWArig",
+      "scope": "The full first inequality is frozen as an independent proposition. The second inequality bounds the last coordinate under the same premises and is separately registered.",
+      "source_statement": "The product inequality in arXiv:2203.03942v1, §4, p. 16, Conjecture 4.8, with the definitions and solution convention in §1, pp. 1–2."
+    },
+    "dependencies": "The target imports Mathlib for the finite index order, elementary symmetric polynomials, evaluation, and rational arithmetic. The proof wrapper imports two declarations at the same pinned TrureTuring commit.",
+    "domains": "Natural numbers index n and the common value m, with n at least four. All coordinates are positive natural numbers, and the inequality is evaluated in ℚ.",
+    "nonvacuity": "The archived n = 11 witness satisfies the whole hypothesis and has common value 40766040, above the printed bound 40732020.",
+    "preparer": "site-publication-40eaea3ab4051b6646d303cbaa2a86c862792152",
+    "reviewer": "site-review-LvVinIvzMI5h5JLIOvRkwuI8DeOtXur5QsV9xNWArig",
+    "source_sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c",
+    "target_digest": "fe847224bf734050dbb4943c51a8cf293d9ed5f76137d2191591b741941aa37c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Piotr Miska",
+      "Maciej Ulas"
+    ],
+    "locator": "arXiv:2203.03942v1, §4, p. 16, Conjecture 4.8, the first displayed inequality bounding the common value m. Definitions in §1, pp. 1–2.",
+    "path": "README.md",
+    "prior_credit": "Miska and Ulas proposed the two inequalities in 2022. At the cited revision, TrureTuring refutes the conjunction using a violation of the first inequality at $n=11$ and proves the second inequality in a separate declaration.",
+    "revision": "40eaea3ab4051b6646d303cbaa2a86c862792152",
+    "sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c"
+  },
+  "source_digest": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c",
+  "sources": {
+    "README.md": {
+      "sha256": "f54da7e261ac2643913b8787320952d623278260f37c25289cdf86121122762c"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- The product inequality of Miska–Ulas Conjecture 4.8, arXiv:2203.03942v1, p. 16. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 4 ≤ n → ∀ X : Fin n → ℕ, (∀ i, 0 < X i) → Monotone X →\n    ∀ m : ℕ,\n      m = MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ 3) →\n      m = MvPolynomial.eval X (MvPolynomial.esymm (Fin n) ℕ n) →\n      (m : ℚ) ≤ 1 / 12 *\n        (3021 * (n : ℚ) ^ 6 - 77575 * (n : ℚ) ^ 5 + 920361 * (n : ℚ) ^ 4\n          - 6235705 * (n : ℚ) ^ 3 + 24764202 * (n : ℚ) ^ 2\n          - 53664304 * (n : ℚ) + 48986640)\n",
+    "state": "preparing",
+    "target_digest": "fe847224bf734050dbb4943c51a8cf293d9ed5f76137d2191591b741941aa37c"
+  },
+  "target_id": "proposition"
+}
